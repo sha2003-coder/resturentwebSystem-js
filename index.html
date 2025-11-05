@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant POS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">Shamil Restaurant POS</div>
+        <nav class="nav">
+            <a href="#/pos" class="nav-link" data-route>POS</a>
+            <a href="#/menu" class="nav-link" data-route>Manage Menu</a>
+            <a href="#/reports" class="nav-link" data-route>Reports</a>
+            <a href="#/settings" class="nav-link" data-route>Settings</a>
+        </nav>
+    </header>
+
+    <main id="app" class="app">
+        <!-- Content is injected by app.js router -->
+    </main>
+
+    <!-- Receipt print container (hidden on screen, used for print) -->
+    <section id="print-root" class="print-root" aria-hidden="true"></section>
+
+    <script src="app.js"></script>
+    <noscript>
+        JavaScript is required to run this POS application.
+    </noscript>
+    <script>
+        // Navigate to default route on first load if none set
+        if (!location.hash) {
+            location.replace('#/pos');
+        }
+    </script>
+</body>
+</html>
+
+

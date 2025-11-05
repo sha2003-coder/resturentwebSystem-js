@@ -1,0 +1,138 @@
+/* Base Layout */
+:root {
+    --bg: #0f172a;
+    --surface: #111827;
+    --surface-2: #1f2937;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --primary: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --accent: #3b82f6;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid #111827;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.brand {
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.nav {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-link {
+    color: var(--text);
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 6px;
+}
+
+.nav-link:hover {
+    background: var(--surface-2);
+}
+
+.app {
+    padding: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Utility */
+.row { display: flex; gap: 16px; }
+.col { display: flex; flex-direction: column; gap: 12px; }
+.card { background: var(--surface); border: 1px solid #1f2937; border-radius: 10px; padding: 12px; }
+.btn { background: var(--surface-2); color: var(--text); border: 1px solid #374151; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+.btn:hover { filter: brightness(1.05); }
+.btn.primary { background: var(--primary); border-color: #059669; color: #052e1b; }
+.btn.danger { background: var(--danger); border-color: #b91c1c; color: #260707; }
+.btn.warning { background: var(--warning); border-color: #b45309; color: #1b0f02; }
+.btn.accent { background: var(--accent); border-color: #1d4ed8; color: #05132f; }
+.input, .select { background: var(--surface); color: var(--text); border: 1px solid #374151; border-radius: 8px; padding: 8px 10px; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 8px 10px; border-bottom: 1px solid #1f2937; text-align: left; }
+.muted { color: var(--muted); }
+
+/* POS Grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.tile {
+    background: var(--surface);
+    border: 1px solid #1f2937;
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+}
+.tile:hover { outline: 2px solid #374151; }
+.tile .title { font-weight: 600; }
+.tile .price { color: var(--muted); font-size: 14px; }
+
+/* Cart */
+.cart {
+    min-width: 320px;
+}
+
+.cart-line {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed #374151;
+}
+
+.qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Print Styles (80mm receipt) */
+@media print {
+    body * { visibility: hidden !important; }
+    .print-root, .print-root * { visibility: visible !important; }
+    .print-root {
+        position: fixed;
+        inset: 0;
+        margin: 0 auto;
+        width: 80mm;
+        font-size: 12px;
+        color: #000;
+        background: #fff;
+        padding: 8px;
+    }
+    .receipt {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        line-height: 1.35;
+    }
+    .no-print { display: none !important; }
+}
+
+
